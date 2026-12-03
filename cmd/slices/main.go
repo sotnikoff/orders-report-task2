@@ -6,6 +6,7 @@ import (
 	"runtime"
 	"time"
 
+	"ordersreport/internal/application"
 	"ordersreport/internal/domain"
 )
 
@@ -23,7 +24,7 @@ var paidOnly = domain.PaidOnly
 var appendLine = domain.AppendLine
 
 // Например: type importResult = пакет.ImportResult
-type importResult = stubResult
+type importResult = application.ImportResult
 
 // ---------- Дальше менять ничего не нужно ----------
 
