@@ -14,13 +14,13 @@ import (
 // TODO: замени каждую заглушку на свою функцию или тип и добавь импорт своего пакета.
 // Например: var firstN = пакет.FirstN
 
-var firstN = func(orders []domain.Order, n int) []domain.Order { return nil }
+var firstN = domain.FirstN
 
-var batches = func(orders []domain.Order, size int) [][]domain.Order { return nil }
+var batches = domain.Batches
 
-var paidOnly = func(orders []domain.Order) []domain.Order { return nil }
+var paidOnly = domain.PaidOnly
 
-var appendLine = func(lines []string, line string) []string { return nil }
+var appendLine = domain.AppendLine
 
 // Например: type importResult = пакет.ImportResult
 type importResult = stubResult
