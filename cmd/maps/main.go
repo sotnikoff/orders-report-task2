@@ -19,7 +19,8 @@ import (
 // Цель: создать мапу, где ключ — статус, а значение — число заказов.
 // Пройти по слайсу []domain.Order и для каждого заказа увеличить счётчик его статуса на 1.
 // Вернуть мапу. Для пустого слайса вернуть пустую мапу, в которую можно писать.
-var countByStatus = func(orders []domain.Order) map[domain.Status]int { return nil }
+// var countByStatus = func(orders []domain.Order) map[domain.Status]int { return nil }
+var countByStatus = domain.CountByStatus
 
 // UniqueCategories нужна, чтобы отчёт перечислял категории товаров без повторов.
 // Порядок должен быть одинаковым при каждом запуске: отчёты сравнивают между собой,
@@ -29,7 +30,7 @@ var countByStatus = func(orders []domain.Order) map[domain.Status]int { return n
 // Создать мапу и заполнить её категориями так, чтобы не было дублей.
 // Затем создать слайс, заполнить его уникальными категориями из мапы
 // и отсортировать по алфавиту. Вернуть слайс.
-var uniqueCategories = func(orders []domain.Order) []string { return nil }
+var uniqueCategories = domain.UniqueCategories
 
 // StatsByCustomer нужна для блока отчёта «Клиенты»:
 // по каждому клиенту показываем, сколько заказов он сделал и сколько денег реально заплатил.
@@ -39,7 +40,7 @@ var uniqueCategories = func(orders []domain.Order) []string { return nil }
 // Пройти по слайсу []domain.Order и для каждого заказа обновить запись его клиента:
 // Orders увеличить на 1, а если заказ оплачен, прибавить его сумму к Revenue.
 // Вернуть мапу.
-var statsByCustomer = func(orders []domain.Order) map[string]customerStats { return nil }
+var statsByCustomer = domain.StatsByCustomer
 
 // NewDateCache создаёт кеш дат для загрузки заказов.
 // В файле десятки тысяч строк, а разных дат несколько десятков.
@@ -53,7 +54,7 @@ var newDateCache = func() *dateCache { return &stubCache{} }
 //
 // Цель: объявить структуру с двумя полями: Orders (int) и Revenue (domain.Money).
 // Например: type customerStats = пакет.CustomerStats
-type customerStats = stubStats
+type customerStats = domain.CustomerStats
 
 // DateCache — сам кеш дат. Методы: Parse (разобрать или взять готовое),
 // Len (сколько дат запомнено), Hits (сколько раз кеш избавил от разбора).
