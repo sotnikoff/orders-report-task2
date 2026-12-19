@@ -72,9 +72,9 @@ var runReports = func(orders []domain.Order, out io.Writer) {
 var countOrdersUnsafe = func(n int) int {
 	totalOrders := 0
 	runTogether(func() {
-		// Первый обработчик заказов.
+		totalOrders++
 	}, func() {
-		// Второй обработчик заказов.
+		totalOrders++
 	})
 	return totalOrders
 }
@@ -89,9 +89,11 @@ var countOrdersUnsafe = func(n int) int {
 var processOrder = func(out io.Writer) {
 	go func() {
 		// Оплата заказа.
+		fmt.Fprintln(out, "Заказ оплачен")
 	}()
 	go func() {
 		// Отправка заказа.
+		fmt.Fprintln(out, "Заказ отправлен")
 	}()
 }
 
